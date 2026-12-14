@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OOP Exam Portal</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🧩</text></svg>">
+<meta name="claude:search" content="Study portal for an Object-Oriented Programming in C++ course, with every lesson and answer explanation in English and Roman Urdu. Students read short lessons, write and save C++ code in a playground with starter templates and compiler-error explanations, step through constructor and v-table visualizations, practise lab tasks with progressive hints, take quizzes and a timed mock exam, and see mastery and mistakes tracked. Looks like a clean study app with XP and streaks.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f9;--card:#fff;--ink:#14213d;--mute:#5b6678;--line:#d8dee8;--acc:#0f8b8d;--accbg:#dff3f3;--warn:#b9770e;--bad:#c8453b;--badbg:#fbe6e4;--code:#0f1b2d;--codeink:#e6edf7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1522;--card:#16202f;--ink:#e8edf5;--mute:#9aa6b8;--line:#2a3548;--acc:#3cc4c6;--accbg:#12383a;--warn:#e8a33d;--bad:#ff7a6e;--badbg:#3a1d1b;--code:#0a1019}}
+:root[data-theme=dark]{--bg:#0e1522;--card:#16202f;--ink:#e8edf5;--mute:#9aa6b8;--line:#2a3548;--acc:#3cc4c6;--accbg:#12383a;--warn:#e8a33d;--bad:#ff7a6e;--badbg:#3a1d1b;--code:#0a1019}
+*{box-sizing:border-box}html,body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:920px;margin:auto;display:flex;gap:6px;align-items:center;padding:8px 12px;overflow-x:auto}
+.bar b{white-space:nowrap;margin-right:8px;font-size:17px}
+nav button{border:0;background:none;color:var(--mute);font:inherit;padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accbg);color:var(--acc);font-weight:600}
+nav{display:flex;gap:2px}
+main{max-width:920px;margin:auto;padding:16px 12px 48px}
+h1{font-size:24px;margin:4px 0 12px}h2{font-size:19px;margin:20px 0 8px}h3{font-size:16px;margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mute{color:var(--mute);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.b{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--accbg);padding:1px 5px;border-radius:4px}
+.meter{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--acc);background:var(--accbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1}
+.box{border-left:4px solid var(--acc);padding:6px 12px;margin:8px 0;background:var(--accbg);border-radius:0 8px 8px 0}
+.warn{border-color:var(--warn);background:transparent;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.log{font:13px ui-monospace,Menlo,monospace;min-height:120px}.log div{padding:2px 0}.log .cur{color:var(--acc);font-weight:700}
+.stat{font-size:28px;font-weight:700}
+.ur{display:none}body.u .ur{display:block}body.u span.ur{display:inline}body.u .en{display:none}
+.sw{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}.sw button{border:0;background:none;color:var(--mute);padding:5px 10px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}.sw button.on{background:var(--acc);color:#fff}
+.hero{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:10px;background:var(--card);padding:14px 16px;margin-bottom:14px}.hero h1{margin:0;font-size:22px}.hero p{margin:2px 0 0;color:var(--mute)}
+ul{padding-left:20px;margin:6px 0}
+.bar{flex-wrap:wrap;overflow:visible}nav{overflow-x:auto;max-width:100%}@media(max-width:640px){.sw{order:1}nav{order:2;width:100%}}
+@media(prefers-color-scheme:dark){button.b,.sw button.on{color:#06222a}}li{margin:4px 0}
+.pgw{display:flex;height:340px;border:1px solid var(--line);border-radius:8px;background:#0f1b2d;overflow:hidden}
+.pgw pre,.pgw textarea{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;padding:10px;tab-size:2;white-space:pre;border:0}
+#gut{width:42px;text-align:right;color:#6b7b93;background:#0b1523;overflow:hidden;flex:none;padding-right:8px}
+.cw{position:relative;flex:1;min-width:0}
+#hl{position:absolute;inset:0;overflow:hidden;color:#e6edf7;pointer-events:none}
+#src{position:absolute;inset:0;width:100%;height:100%;background:transparent;color:transparent;caret-color:#fff;resize:none;overflow:auto;outline:0}
+#src::selection{background:#35507a99;color:transparent}
+.hk{color:#7cc4ff}.hs{color:#a5d6a7}.hc{color:#7f8ea3;font-style:italic}.hp{color:#f0b86e}.hn{color:#f2a6a6}
+.pgb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.pgb select,.pgb input,#er{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+#er{width:100%;min-height:70px;font:13px ui-monospace,Menlo,monospace}
+a.g{text-decoration:none;display:inline-block}
+@media(max-width:640px){.pgw{height:300px}}
+.ide{margin-top:4px}.ide.fs{position:fixed;inset:0;z-index:30;background:var(--bg);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));overflow:auto;margin:0}
+.ide.fs .pgw{height:55vh!important}
+.pgw pre,.pgw textarea{font-size:var(--fs,13px)}
+.tb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.tb .sp{flex:1}.tb select,.tb input{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:150px}
+.fn{font-weight:600;margin-right:6px}.tb button{padding:6px 10px}#run{min-width:92px}#run:disabled{opacity:.65;cursor:progress}
+.hnd{height:8px;margin:2px 0;cursor:row-resize;border-radius:4px;background:var(--line);touch-action:none}.hnd:hover{background:var(--acc)}
+.stat{margin:6px 0;padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}.stat.good{color:var(--acc);border-color:var(--acc)}.stat.bad{color:var(--bad);border-color:var(--bad)}.stat.work{color:var(--warn);border-color:var(--warn)}
+.panes{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;gap:10px}@media(max-width:900px){.panes{grid-template-columns:1fr}}
+.panes label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+#sin{width:100%;height:170px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}
+.term,#dg{height:170px;overflow:auto;resize:vertical;margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--code);color:var(--codeink);font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+#dg{background:var(--card);color:var(--ink);white-space:normal}#dg pre{background:var(--code);color:#ffb4ab;margin:0 0 8px;white-space:pre-wrap}#dg .card{margin:6px 0}
+.sm{padding:2px 8px!important;font-size:12px}details summary{cursor:pointer;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.stat,.hnd{transition:border-color .15s,color .15s,background .15s}}
+main,.bar{max-width:1180px}
+.hnd{height:12px;background:none}.hnd:after{content:"";display:block;width:56px;height:4px;margin:4px auto;border-radius:2px;background:var(--line)}.hnd:hover:after{background:var(--acc)}
+.panes label{min-height:28px}.term,#dg,#sin{height:210px}
+.tb .grp{display:flex;gap:6px;flex-wrap:wrap}
+#dg .card{font:14px/1.5 ui-sans-serif,system-ui,sans-serif}</style></head><body>
+<header><div class="bar"><b>OOP Exam Portal</b><nav id="nav"></nav><span class="sw" role="group" aria-label="Language"><button id="le" onclick="setLang('en')">English</button><button id="lu" onclick="setLang('ur')">Roman Urdu</button></span></div></header>
+<main id="app"></main>
+<script>
+var T=[
+["cls","Classes, objects, access, static","Slides W2-3 · Labs 01-03"],
+["ctor","Constructors and destructors","Slides W3 · Lab 03"],
+["inh","Inheritance (single, multilevel, hierarchical)","Slides W4 · Lab 04"],
+["rel","Association, aggregation, composition","Slides W4 · Labs 05, 07A"],
+["poly","Overloading, overriding, static vs dynamic binding","Slides W5-6 · Lab 06"],
+["virt","Virtual functions, abstract classes, v-tables","Slides W6, W9 · Labs 07B, 08"],
+["dia","Multiple inheritance and the diamond problem","Slides W7 · Lab 07B"],
+["op","Operator overloading, FURPS+","Lab 08 · Outline W8, W10"],
+["mem","Dynamic memory, templates","Slides W10-11 · Lab 09"],
+["exc","Exception handling","Slides (Exception_Handling)"],
+["stl","STL vector, list, map, iterators","Slides W13 · Lab 11"],
+["ext","Outline-only: file handling, design patterns, use cases, Git, deep vs shallow copy","Outline only, no slides or lab"]];
+var Q=[
+["rel","Who creates and destroys the part in composition?","The whole creates it and destroys it",["Someone in main creates it; the whole never deletes it","The whole creates it and destroys it","Nobody; parts are static","The part destroys the whole"],1,"In composition the whole owns the part: it is built with the whole and dies with it (Lab 07A, key questions)."],
+["rel","Team holds Player* players[5], players created in main. Which relationship?","Aggregation",["Association","Aggregation","Composition","Inheritance"],1,"Parts are created outside, the whole only stores pointers, and parts survive the whole: aggregation."],
+["rel","Human has a Heart heart; member. Constructor and destructor order for Human?","Heart then Human built; Human then Heart destroyed",["Human built first, Heart second","Heart then Human built; Human then Heart destroyed","Heart built and destroyed first","Order is unspecified"],1,"Parts are constructed before the whole and destroyed after it (reverse order)."],
+["rel","Which destructor is WRONG for aggregation?","~Team(){ for(...) delete players[i]; }",["~Team(){ cout<<\"closed\"; }","~Team(){ for(...) delete players[i]; }","~Team(){}","None of them"],1,"The team did not create the players with new, so it must not delete them."],
+["rel","UML: filled diamond at the whole means...","Composition",["Association","Aggregation","Composition","Generalization"],2,"Filled diamond = strong ownership (composition); empty diamond = aggregation."],
+["rel","A Car has Engine engine; and Engine has no default constructor. What must Car do?","Use the member initializer list: Car(...) : engine(hp)",["Call engine(hp) inside the constructor body","Use the member initializer list: Car(...) : engine(hp)","Nothing, it compiles","Make Engine static"],1,"Without an initializer-list entry the compiler looks for Engine::Engine() and fails."],
+["virt","Animal::sound() is NOT virtual. Animal* p = &dog; p->sound(); prints...","The Animal version",["The Dog version","The Animal version","A compile error","Undefined behaviour"],1,"Non-virtual calls use early binding on the pointer type (Animal*)."],
+["virt","Which is NOT one of the three ingredients of runtime polymorphism?","The base class must be abstract",["Function is virtual in the base","Derived overrides with the same signature","The base class must be abstract","Call through a base pointer or reference"],2,"Abstract classes are optional. You need virtual, a matching override, and a base pointer or reference."],
+["virt","Why does a base class need a virtual destructor?","So delete basePtr also runs the derived destructor",["To make the class abstract","So delete basePtr also runs the derived destructor","To speed up calls","It is only needed for templates"],1,"Deleting a Derived through a non-virtual Base* is undefined behaviour and typically skips ~Derived (leak)."],
+["virt","How many vptrs does one object of a class with 5 virtual functions have?","One",["Five","One","Zero","One per base class always"],1,"One hidden vptr per object; the list of functions lives in the class v-table (Lab 07B 3.5)."],
+["virt","Dog does not override eat(). Dog's v-table entry for eat() points to...","Animal::eat",["Dog::eat","Animal::eat","nullptr","It is missing"],1,"Inherited, not overridden, so the entry still points to the base version."],
+["virt","A class with a pure virtual function (= 0) can...","Be used through pointers, but not instantiated",["Be instantiated normally","Be used through pointers, but not instantiated","Not have a constructor","Not have data members"],1,"Abstract classes cannot be instantiated, but base pointers and references to them are fine."],
+["virt","Dog overrides sound() as void Sound() override. Result?","Compile error: does not override",["Works normally","Compile error: does not override","Runtime error","Warning only"],1,"override asks the compiler to verify a matching virtual function exists; the capital S fails."],
+["virt","Animal a = dog; a.sound(); (sound is virtual) prints...","The Animal version (slicing)",["The Dog version","The Animal version (slicing)","Compile error","Nothing"],1,"Copying into an Animal object slices off the Dog part; virtual only helps through pointers or references."],
+["dia","Student and Employee both inherit Person normally; TeachingAssistant inherits both. How many Person subobjects?","Two",["One","Two","Zero","Depends on the compiler"],1,"Each path builds its own Person, so the TA contains two copies and ta.introduce() is ambiguous."],
+["dia","With virtual inheritance, who calls the shared base constructor?","The most-derived class",["Student","Employee","The most-derived class","The compiler picks randomly"],2,"The most-derived class (TeachingAssistant) must call Person(n) directly; the calls in Student and Employee are skipped."],
+["dia","Scope resolution (ta.Student::name) fixes the diamond problem completely.","False",["True","False"],1,"It only picks a path; two separate copies of name still exist and can disagree."],
+["ctor","Order of constructors for Derived : Base?","Base then Derived",["Derived then Base","Base then Derived","Unspecified","Only Derived"],1,"Base part is built first; destructors run in reverse."],
+["cls","In Lab 07A, Pen* p = new Pen(\"green\"); when is that Pen destroyed?","Only when you write delete p",["At the end of the block","Only when you write delete p","At end of the program automatically","Never, even with delete"],1,"Objects created with new are destroyed only by delete; otherwise it is a leak."]];
+var S;function load(){try{S=JSON.parse(localStorage.getItem("oopP"))}catch(e){}
+S=S||{xp:0,streak:0,last:"",m:{},wrong:[],lab:{},lg:[]};S.lang=S.lang||"en";}
+function save(){try{localStorage.setItem("oopP",JSON.stringify(S))}catch(e){}}
+function day(){return new Date().toISOString().slice(0,10)}
+function xp(n){S.xp+=n;var d=day();if(S.last!==d){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=d}save()}
+function lvl(){return Math.floor(S.xp/100)+1}
+function mast(id){var m=S.m[id];if(!m||m.t<3)return m?0:0;return Math.round(100*m.c/m.t)}
+function rec(id,ok){var m=S.m[id]||(S.m[id]={c:0,t:0});m.t++;if(ok)m.c++}
+var $=function(s){return document.querySelector(s)};
+var V="dash",views={dash:"Dashboard",learn:"Learn",lab:"Lab",quiz:"Practice",exam:"Mock exam",rev:"Mistakes"};
+function nav(){$("#nav").innerHTML=Object.keys(views).map(function(k){return '<button class="'+(k===V?"on":"")+'" onclick="go(\''+k+'\')">'+views[k]+'</button>'}).join("")}
+function go(v){clearInterval(tm);ex=null;V=v;nav();R[v]();window.scrollTo(0,0)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var R={};
+R.dash=function(){var h='<div class="hero"><div><h1>Understand it, code it, see it run</h1><p>Every lesson is in English and Roman Urdu. Switch at the top right.</p></div><div class="row"><button class="b" onclick="go(\'learn\')">Open a lesson</button><button class="g" onclick="go(\'quiz\')">Practice</button><button class="g" onclick="go(\'exam\')">Mock exam</button></div></div><h1>Your progress</h1><div class="grid"><div class="card"><div class="stat">Level '+lvl()+'</div><div class="meter"><i style="width:'+(S.xp%100)+'%"></i></div><div class="mute">'+S.xp+' XP</div></div><div class="card"><div class="stat">'+S.streak+' day'+(S.streak==1?"":"s")+'</div><div class="mute">study streak</div></div><div class="card"><div class="stat">'+S.wrong.length+'</div><div class="mute">questions to revisit</div></div></div>';
+h+='<h2>Topic mastery</h2><p class="mute">A topic only counts as mastered after at least 3 answers and 80% correct. Reading a lesson does not raise it.</p>';
+T.forEach(function(t){var m=S.m[t[0]]||{c:0,t:0},p=mast(t[0]);h+='<div class="card"><div class="row"><b>'+t[1]+'</b><span class="tag">'+t[2]+'</span></div><div class="meter" style="margin:8px 0"><i style="width:'+p+'%"></i></div><span class="mute">'+(m.t<3?"Needs "+(3-m.t)+" more answers to rate":m.c+"/"+m.t+" correct · "+(p>=80?"mastered":"keep practising"))+'</span></div>'});
+$("#app").innerHTML=h};
+var L={rel:{u:"<p>Everything in this lab comes from one question: <b>if the big object is destroyed, what happens to the small one?</b></p><div class='box'><b>Association</b>: two independent objects that use each other (Driver uses Car&amp;). <b>Aggregation</b>: whole holds pointers to parts made elsewhere; parts survive. <b>Composition</b>: whole creates parts and they die with it.</div><p>Key questions: who creates the part, and who destroys it?</p>",code:"class Heart{public: Heart(){cout<<\"Heart created\\n\";} ~Heart(){cout<<\"Heart destroyed\\n\";}};\nclass Brain{public: Brain(){cout<<\"Brain created\\n\";} ~Brain(){cout<<\"Brain destroyed\\n\";}};\nclass Human{\n  Heart heart; Brain brain;   // composition: real objects inside\npublic:\n  Human(){cout<<\"Human created\\n\";}\n  ~Human(){cout<<\"Human destroyed\\n\";}\n};\nint main(){ { Human zara; } }",
+ steps:[["Heart created","member declared first is built first"],["Brain created","next member in declaration order"],["Human created","constructor body runs after all parts exist"],["Human destroyed","destructor body runs first on the way out"],["Brain destroyed","parts die in reverse order of construction"],["Heart destroyed","the first-built part dies last"]]},
+ virt:{u:"<p>A base pointer is a <b>label on a box</b>: the label says Animal*, the object inside is a Dog. Non-virtual calls read the label (early binding). Virtual calls open the box (late binding).</p><div class='box'>Three ingredients: virtual in the base, same-signature override in the derived class, call through a base pointer or reference.</div><p>Inside, each class has one <b>v-table</b> and each object one hidden <b>vptr</b> to it.</p>",code:"class Animal{public:\n  virtual void sound(){cout<<\"Animal: some sound\\n\";}\n  virtual void eat(){cout<<\"Animal: eats food\\n\";}\n  void sleep(){cout<<\"Animal: sleeps\\n\";}   // not virtual\n  virtual ~Animal(){}\n};\nclass Dog:public Animal{public: void sound() override{cout<<\"Dog: Woof\\n\";} };\nclass Cat:public Animal{public: void sound() override{cout<<\"Cat: Meow\\n\";}\n  void eat() override{cout<<\"Cat: eats fish\\n\";} };"},
+ dia:{u:"<p>If Student and Employee both inherit Person, a TeachingAssistant gets <b>two</b> Person copies and ambiguous calls. <code>virtual public Person</code> makes them share one, and the <b>most-derived class</b> builds it.</p><div class='box warn'>The word virtual has two different jobs: virtual function (pick by real object) and virtual inheritance (share one base).</div>",code:"class Student : virtual public Person { Student(string n):Person(n){...} };\nclass Employee: virtual public Person { Employee(string n):Person(n){...} };\nclass TeachingAssistant : public Student, public Employee {\npublic:\n  TeachingAssistant(string n) : Person(n), Student(n), Employee(n) {}\n};\n// Output: Person ctor once, then Student, Employee, TeachingAssistant",
+ steps:[["Person constructor: Rehan","called by TeachingAssistant directly (most-derived builds the shared base)"],["Student constructor","its own Person(n) call is skipped"],["Employee constructor","its own Person(n) call is skipped"],["TeachingAssistant constructor","body runs last; only ONE Person exists"]]}};
+var LS={};
+function applyLang(){document.body.classList.toggle("u",S.lang=="ur");$("#le").className=S.lang=="en"?"on":"";$("#lu").className=S.lang=="ur"?"on":""}
+function setLang(l){S.lang=l;save();applyLang()}
+function fbx(ok,q,i){return '<div class="box'+(ok?'':' warn')+'"><div class="en"><b>'+(ok?"Correct.":"Not quite.")+'</b> '+esc(q[5])+(ok?'':'<br>Correct answer: <b>'+esc(q[3][q[4]])+'</b>. It is now in Mistakes; retry it there.')+'</div><div class="ur"><b>'+(ok?"Bilkul sahi.":"Theek nahi.")+'</b> '+UQ[i]+(ok?'':'<br>Sahi jawab: <b>'+esc(q[3][q[4]])+'</b>. Yeh ab Mistakes mein hai, wahan dobara try karein.')+'</div></div>'}
+var UQ=["Composition mein whole ka part par poora malikana hota hai: part whole ke saath banta hai aur whole ke saath hi khatam hota hai.","Players main mein bane hain, team sirf pointers rakhti hai, aur team ke baad bhi players zinda rehte hain: yeh aggregation hai.","Parts whole se pehle construct hote hain aur whole ke baad destroy hote hain (ulti tarteeb).","Team ne players new se nahi banaye, is liye woh unhein delete nahi kar sakti. Aggregation mein whole kabhi apne parts delete nahi karta.","Bhara hua (filled) diamond matlab strong ownership, yani composition; khali diamond aggregation hota hai.","Member initializer list ke baghair compiler Engine::Engine() dhoondta hai jo maujood nahi, is liye compile error aata hai.","Non-virtual call pointer ki type (Animal*) dekh kar compile time par tay hoti hai, is liye Animal wala version chalta hai.","Abstract class zaroori nahi. Zaroori hai: base mein virtual, derived mein same signature ka override, aur base pointer ya reference se call.","Agar destructor virtual na ho to base pointer se Derived ko delete karna undefined behaviour hai; aam taur par ~Derived nahi chalta aur memory leak hoti hai.","Har object mein sirf aik vptr hota hai; virtual functions ki list class ke v-table mein hoti hai.","Dog ne eat() override nahi kiya, is liye us ke v-table ki entry ab bhi Animal::eat par point karti hai.","Abstract class ka object nahi ban sakta, magar us ke pointers aur references bana sakte hain.","override compiler se kehta hai ke matching virtual function dhoondo; Sound() aur sound() alag naam hain, is liye error aata hai.","Animal a = dog; Dog ko copy karke Animal bana deta hai aur Dog wala hissa kat jata hai (slicing). Virtual sirf pointer ya reference par kaam karta hai.","Har raste se apna Person ban jata hai, is liye TA ke andar do copies hoti hain aur ta.introduce() ambiguous ho jata hai.","Shared base ko most-derived class (TeachingAssistant) seedha construct karti hai; Student aur Employee ki calls skip ho jati hain.","Scope resolution sirf raasta chunta hai; do alag copies phir bhi maujood hain aur alag alag values rakh sakti hain.","Pehle Base ka hissa banta hai, phir Derived ka; destructors ulti tarteeb mein chalte hain.","new se bana object sirf delete likhne par destroy hota hai; warna memory leak hota hai."];
+var LX={rel:{u:"<p>Is poori lab ki buniyad aik sawal hai: <b>agar bada object destroy ho jaye to chhote object ka kya hota hai?</b></p><div class='box'><b>Association</b>: do independent objects jo aik doosre ko use karte hain (Driver, Car&amp; ko use karta hai). <b>Aggregation</b>: whole sirf pointers rakhta hai un parts ke jo kahin aur (main mein) bane hain; whole khatam ho to parts zinda rehte hain. <b>Composition</b>: whole khud parts banata hai aur parts whole ke saath hi khatam hote hain.</div><p>Hamesha do sawal poochein: part kaun banata hai, aur kaun destroy karta hai? Misalein: team aur players (aggregation), insaan aur dil (composition), patient aur doctor (association).</p>",w:"<ul><li><code>Heart heart; Brain brain;</code> are real objects, not pointers, so C++ builds them automatically before the Human constructor body runs, in the order they are declared.</li><li>Destruction is the exact reverse, so you never write delete.</li><li>Common mistakes: a destructor that deletes parts in aggregation, or forgetting the member initializer list when a part needs constructor arguments.</li></ul>",wu:"<ul><li><code>Heart heart; Brain brain;</code> pointer nahi, asal objects hain. Is liye Human ke constructor body se pehle C++ inhein khud banata hai, usi order mein jis mein class mein declare kiye hain.</li><li>Destruction bilkul ulti tarteeb mein hota hai, is liye delete likhne ki zaroorat nahi.</li><li>Aam ghaltiyan: aggregation mein destructor ke andar parts ko delete kar dena, ya jab part ke constructor ko value chahiye ho to member initializer list bhool jana.</li></ul>",su:["Jo member pehle declare hua woh pehle banta hai","Agla member declaration order mein banta hai","Ab saare parts maujood hain, tab Human ke constructor ki body chalti hai","Jaate waqt pehle Human ka destructor chalta hai","Parts construction ki ulti tarteeb mein khatam hote hain","Sab se pehle bana part sab se aakhir mein khatam hota hai"]},
+virt:{u:"<p>Base pointer ko aik <b>dabbe par laga label</b> samjhein: label par Animal* likha hai, magar andar asal object Dog hai. Non-virtual call label parh kar function chunti hai (early binding). Virtual call dabba khol kar dekhti hai ke andar kya hai (late binding).</p><div class='box'>Runtime polymorphism ke teen ingredients: base class mein function virtual ho, derived class mein wohi signature ke saath override ho, aur call base pointer ya reference se ki jaye.</div><p>Andar se har class ka aik <b>v-table</b> hota hai aur har object mein aik chhupa hua <b>vptr</b>, jo us class ke v-table ki taraf point karta hai.</p>",w:"<ul><li><code>virtual</code> in Animal turns on late binding; <code>override</code> makes the compiler check the name and signature.</li><li>Dog does not override <code>eat()</code>, so its v-table entry still points to Animal::eat.</li><li>Common mistakes: forgetting virtual in the base, changing the parameter list (that is a new function, not an override), slicing with <code>Animal a = dog;</code>, and no virtual destructor.</li></ul>",wu:"<ul><li>Animal mein <code>virtual</code> likhne se late binding on hoti hai; <code>override</code> compiler se name aur signature check karwata hai.</li><li>Dog ne <code>eat()</code> override nahi kiya, is liye us ke v-table mein eat() ab bhi Animal::eat ki taraf point karta hai.</li><li>Aam ghaltiyan: base mein virtual bhool jana, parameters badal dena (yeh naya function ban jata hai, override nahi), <code>Animal a = dog;</code> se slicing, aur virtual destructor na likhna.</li></ul>"},
+dia:{u:"<p>Agar Student aur Employee dono normal tareeqe se Person se inherit karein, to TeachingAssistant ke andar Person ki <b>do</b> copies ban jati hain aur <code>ta.introduce()</code> ambiguous ho jata hai. <code>virtual public Person</code> likhne se dono aik hi Person share karte hain, aur us shared base ko <b>most-derived class</b> khud construct karti hai.</p><div class='box warn'>Lafz virtual ke do alag kaam hain: virtual function (real object ke hisab se function chunna) aur virtual inheritance (aik hi base share karna).</div>",w:"<ul><li>Student and Employee both write <code>virtual public Person</code>.</li><li>TeachingAssistant calls <code>Person(n)</code> itself; the Person(n) calls inside Student and Employee are skipped.</li><li>Common mistakes: leaving Person(n) out of the most-derived constructor (the Person default constructor runs, or it does not compile if there is none), and thinking scope resolution (ta.Student::name) fixes the problem: it only hides the error, two copies remain.</li></ul>",wu:"<ul><li>Student aur Employee dono <code>virtual public Person</code> likhte hain.</li><li>TeachingAssistant <code>Person(n)</code> khud call karta hai; Student aur Employee ke andar likhi Person(n) calls skip ho jati hain.</li><li>Aam ghaltiyan: most-derived constructor mein Person(n) na likhna (phir Person ka default constructor chalta hai, aur agar woh nahi hai to compile hi nahi hota), aur yeh sochna ke scope resolution (ta.Student::name) masla hal kar deta hai: yeh sirf error chhupata hai, do copies phir bhi rehti hain.</li></ul>",su:["TeachingAssistant seedha Person ko banata hai (most-derived class shared base banati hai)","Student ki apni Person(n) call skip ho jati hai","Employee ki apni Person(n) call skip ho jati hai","Body sab se aakhir mein chalti hai; Person sirf EK hai"]}};
+Object.assign(L,{
+cls:{u:`<p>A <b>class</b> is a blueprint; an <b>object</b> is one real thing built from it. Data members hold the state and member functions hold the behaviour. <code>private</code> members are hidden from outside code (data hiding); <code>public</code> members are the interface.</p><div class='box'>A <b>static</b> data member is shared by every object of the class. A <b>static</b> member function belongs to the class, so it can be called as <code>Account::setRoi(4.5)</code> without an object.</div>`,code:`class Account{
+private:
+  int balance;          // one copy per object
+  static float roi;     // one copy shared by all objects
+public:
+  void setBalance(int b){ balance=b; }
+  static void setRoi(float r){ roi=r; }
+};
+float Account::roi = 3.5f;   // static data member is defined outside the class
+int main(){
+  Account a1, a2;
+  Account::setRoi(4.5);      // called with the class name
+}`},
+ctor:{u:`<p>A <b>constructor</b> has the class name and no return type, and runs automatically when an object is created, to initialise it. A <b>default</b> constructor takes no arguments, a <b>parameterized</b> one takes values, and a <b>copy</b> constructor takes a reference to an existing object of the same class. Several constructors in one class is <b>constructor overloading</b>. The <b>destructor</b> (<code>~Book()</code>) runs when the object is destroyed.</p><div class='box'>Local objects are destroyed in the reverse order of creation.</div>`,code:`class Book{ string t;
+public:
+  Book(){ cout<<"default"<<endl; }
+  Book(string x){ t=x; cout<<"param "<<t<<endl; }
+  Book(const Book& b){ t=b.t; cout<<"copy "<<t<<endl; }
+  ~Book(){ cout<<"destroy "<<t<<endl; }
+};
+int main(){ Book a; Book b("OOP"); Book c=b; }`,steps:[["default","Book a; calls the default constructor"],["param OOP","Book b(...) calls the parameterized constructor"],["copy OOP","Book c=b; builds c with the copy constructor"],["destroy OOP","c is destroyed first because it was created last"],["destroy OOP","then b"],["destroy ","last a, whose title is empty"]]},
+inh:{u:`<p><b>Inheritance</b> lets a new class (derived) reuse the properties and behaviour of an existing class (base). It models an <b>is-a</b> relationship: a SportsCar is a Car. The derived class adds or specialises, so price and setPrice are not rewritten.</p><div class='box'>Construction goes base first, then derived; destruction is the reverse. <code>protected</code> members are visible to derived classes but hidden from outside code.</div>`,code:`class Car{
+protected: int price;
+public:
+  Car(){ cout<<"Car ctor"<<endl; }
+  ~Car(){ cout<<"Car dtor"<<endl; }
+  void setPrice(int p){ price=p; }
+};
+class SportsCar : public Car{
+public:
+  SportsCar(){ cout<<"SportsCar ctor"<<endl; }
+  ~SportsCar(){ cout<<"SportsCar dtor"<<endl; }
+};
+int main(){ SportsCar s; s.setPrice(900); }`,steps:[["Car ctor","the base part is built first"],["SportsCar ctor","then the derived part"],["SportsCar dtor","destruction starts with the derived part"],["Car dtor","the base part is destroyed last"]]},
+poly:{u:`<p><b>Polymorphism</b> means many forms. <b>Compile-time</b> (static, early binding) includes function overloading and operator overloading: the compiler picks the function. <b>Run-time</b> (dynamic, late binding) uses virtual functions through a base pointer or reference: the program picks while running.</p><div class='box'><b>Overloading</b>: same name, different parameter list (number, types or order of parameter types). <b>Overriding</b>: same signature in a derived class, replacing a virtual function of the base.</div>`,code:`class Calculator{
+public:
+  int add(int a,int b){ return a+b; }
+  int add(int a,int b,int c){ return a+b+c; }   // different number of parameters
+};
+class Display{
+public:
+  void show(int x){ cout<<"Integer: "<<x<<endl; }
+  void show(double x){ cout<<"Double: "<<x<<endl; }   // different parameter type
+};`},
+op:{u:`<p><b>Operator overloading</b> tells C++ what an operator means for your own class. You write a function named <code>operator</code> followed by the symbol, so <code>t1 + t2</code> becomes <code>t1.operator+(t2)</code>. Lab 08 lists +, ==, &lt;, ++, &lt;&lt;, &gt;&gt; and [].</p><div class='box'>You cannot invent new operators (such as **), change precedence, or change the number of operands.</div>`,code:`class Time{ int h,m;
+public:
+  Time(int hh,int mm){ h=hh; m=mm; }
+  Time operator+(const Time& o) const{
+    int t=m+o.m;
+    return Time(h+o.h+t/60, t%60);
+  }
+  void show() const{ cout<<h<<":"<<m<<endl; }
+};
+int main(){ Time a(1,40), b(0,35); (a+b).show(); }   // 2:15`},
+mem:{u:`<p><b>Static memory allocation</b> fixes the size before the program runs (<code>int x = 10;</code>, <code>int marks[5];</code>). <b>Dynamic memory allocation</b> requests memory while the program runs with <code>new</code>, which returns a pointer, and you release it with <code>delete</code> (<code>delete[]</code> for arrays). Forgetting delete causes a <b>memory leak</b>.</p><div class='box'>A <b>class template</b> is a blueprint that works with different types: <code>template &lt;class T&gt; class Box</code>, then <code>Box&lt;int&gt;</code> and <code>Box&lt;float&gt;</code>.</div>`,code:`int* p = new int(25);     // one int on the heap
+cout<<*p<<endl;
+delete p;                 // release it
+int n; cin>>n;
+int* v = new int[n];      // array whose size is known only at run time
+delete[] v;
+
+template <class T>
+class Box{ T val;
+public:
+  Box(T x){ val=x; }
+  T get(){ return val; }
+};
+Box<int> a(5);  Box<float> b(2.5f);`},
+exc:{u:`<p>An <b>exception</b> is an abnormal situation at run time. You put risky statements in a <code>try</code> block, signal a problem with <code>throw</code>, and handle it in a matching <code>catch</code> block. The catch is chosen by the type of the thrown value.</p><div class='box'>When something is thrown, the rest of the try block is skipped and control jumps to the matching catch.</div>`,code:`int divide(int a,int b){
+  if(b==0) throw 0;          // signal the problem
+  return a/b;
+}
+int main(){
+  try{
+    cout<<divide(10,2)<<endl;
+    cout<<divide(5,0)<<endl;  // throws here
+    cout<<"never printed"<<endl;
+  }
+  catch(int e){ cout<<"Error caught"<<endl; }
+}`,steps:[["5","divide(10,2) returns normally"],["Error caught","divide(5,0) throws an int; the rest of try is skipped and catch(int) runs"]]},
+stl:{u:`<p>The <b>STL</b> (Standard Template Library) gives reusable generic parts: <b>containers</b> store data (vector, list, map), <b>algorithms</b> work on it (sort, find) and <b>iterators</b> walk through it. A <b>vector</b> grows with <code>push_back</code>. A <b>map</b> stores unique, sorted keys with values: you can change a value but not a stored key.</p><div class='box'>Your list slides are listed in this course too; this lesson covers vector and map only.</div>`,code:`vector<string> v;
+v.push_back("Ali");  v.push_back("Sara");   // [Ali, Sara]
+v.pop_back();                              // [Ali]
+
+map<string,int> marks;
+marks["Amina"]=43;  marks["Hamza"]=23;
+marks["Hamza"]=47;                         // update value by key
+map<string,int>::iterator it;
+for(it=marks.begin(); it!=marks.end(); ++it)
+  cout<<it->first<<" "<<it->second<<endl;  // Amina 43, Hamza 47`}
+});
+Object.assign(LX,{
+cls:{u:`<p><b>Class</b> aik blueprint hai aur <b>object</b> us se bani hui asal cheez. Data members state rakhte hain aur member functions behaviour. <code>private</code> members bahar ke code se chhupe rehte hain (data hiding) aur <code>public</code> members class ka interface hote hain.</p><div class='box'><b>Static</b> data member class ke tamam objects mein share hota hai. <b>Static</b> member function class ka hota hai, is liye object ke baghair <code>Account::setRoi(4.5)</code> likh kar call kar sakte hain.</div>`,w:`<ul><li><code>balance</code> exists once in a1 and once in a2; <code>roi</code> exists once in total.</li><li>A static data member must be defined outside the class, as in <code>float Account::roi = 3.5f;</code>.</li><li>Common mistake: forgetting that definition, which gives a linker error.</li></ul>`,wu:`<ul><li><code>balance</code> a1 mein alag aur a2 mein alag hota hai; <code>roi</code> poore program mein sirf aik hai.</li><li>Static data member ko class ke bahar define karna zaroori hai, jaise <code>float Account::roi = 3.5f;</code>.</li><li>Aam ghalti: yeh definition bhool jana, is par linker error aata hai.</li></ul>`},
+ctor:{u:`<p><b>Constructor</b> ka naam class ke naam jaisa hota hai, return type nahi hota, aur object banne par khud chalta hai taake object initialise ho. <b>Default</b> constructor koi argument nahi leta, <b>parameterized</b> values leta hai, aur <b>copy</b> constructor usi class ke mojooda object ka reference leta hai. Aik class mein kai constructors hon to ise <b>constructor overloading</b> kehte hain. <b>Destructor</b> (<code>~Book()</code>) object khatam hone par chalta hai.</p><div class='box'>Local objects bannay ki ulti tarteeb mein destroy hote hain.</div>`,w:`<ul><li>Each of the three declarations picks a constructor by its argument list.</li><li>Destruction prints in the reverse order: c, b, then a.</li><li>Common mistake: writing only a parameterized constructor and then <code>Book a;</code>. The default constructor is gone, so it does not compile.</li></ul>`,wu:`<ul><li>Teeno declarations apni argument list ke hisab se constructor chunti hain.</li><li>Destruction ulti tarteeb mein print hota hai: pehle c, phir b, phir a.</li><li>Aam ghalti: sirf parameterized constructor likhna aur phir <code>Book a;</code> likhna. Default constructor khatam ho jata hai, is liye compile nahi hota.</li></ul>`,su:[`Book a; default constructor chalata hai`,`Book b(...) parameterized constructor chalata hai`,`Book c=b; copy constructor se c banta hai`,`c sab se pehle khatam hota hai kyun ke aakhir mein bana tha`,`phir b`,`aakhir mein a, jis ka title khali hai`]},
+inh:{u:`<p><b>Inheritance</b> mein nayi class (derived) pehle se mojood class (base) ki properties aur behaviour dobara use karti hai. Yeh <b>is-a</b> relationship hai: SportsCar aik Car hai. Derived class kuch add ya specialise karti hai, is liye price aur setPrice dobara nahi likhne parte.</p><div class='box'>Construction mein pehle base, phir derived; destruction ulti tarteeb mein. <code>protected</code> members derived classes ko nazar aate hain magar bahar ke code ko nahi.</div>`,w:`<ul><li>Creating one SportsCar builds the Car part first, then the SportsCar part.</li><li>Destructors run in reverse.</li><li>Common mistake: when Car has a constructor that needs arguments, SportsCar must call it in its initializer list, for example <code>SportsCar(int p) : Car(p)</code>.</li></ul>`,wu:`<ul><li>Aik SportsCar banane par pehle Car wala hissa banta hai, phir SportsCar wala.</li><li>Destructors ulti tarteeb mein chalte hain.</li><li>Aam ghalti: agar Car ke constructor ko arguments chahiye hon to SportsCar ko usay initializer list mein call karna parta hai, jaise <code>SportsCar(int p) : Car(p)</code>.</li></ul>`,su:[`Base wala hissa pehle banta hai`,`phir derived wala hissa`,`destruction derived hisse se shuru hota hai`,`base wala hissa sab se aakhir mein khatam hota hai`]},
+poly:{u:`<p><b>Polymorphism</b> ka matlab hai kayi shaklein. <b>Compile-time</b> (static, early binding) mein function overloading aur operator overloading aati hain: function compiler chunta hai. <b>Run-time</b> (dynamic, late binding) mein base pointer ya reference ke zariye virtual functions chalte hain: function program chalte waqt chuna jata hai.</p><div class='box'><b>Overloading</b>: naam wohi, parameter list alag (parameters ki tadad, types ya types ki tarteeb). <b>Overriding</b>: derived class mein wohi signature, jo base ke virtual function ko replace karta hai.</div>`,w:`<ul><li>The compiler picks add(int,int) or add(int,int,int) by looking at the arguments; show(5) and show(2.5) pick different versions.</li><li>A different return type alone does not make two functions different overloads.</li><li>Common mistake: calling overriding and overloading the same thing. Overriding needs virtual and inheritance; see the virtual functions lesson.</li></ul>`,wu:`<ul><li>Compiler arguments dekh kar add(int,int) ya add(int,int,int) chunta hai; show(5) aur show(2.5) alag versions chunte hain.</li><li>Sirf return type alag hone se do functions alag overloads nahi bante.</li><li>Aam ghalti: overriding aur overloading ko aik cheez samajhna. Overriding ke liye virtual aur inheritance chahiye; virtual functions wala lesson dekhein.</li></ul>`},
+op:{u:`<p><b>Operator overloading</b> C++ ko batati hai ke aap ki apni class ke liye koi operator kya karega. Aap <code>operator</code> ke baad symbol likh kar function banate hain, is liye <code>t1 + t2</code> asal mein <code>t1.operator+(t2)</code> ban jata hai. Lab 08 mein +, ==, &lt;, ++, &lt;&lt;, &gt;&gt; aur [] ki misalein hain.</p><div class='box'>Aap naya operator (jaise **) nahi bana sakte, precedence nahi badal sakte, aur operands ki tadad nahi badal sakte.</div>`,w:`<ul><li>Time(1,40) + Time(0,35): minutes 40+35 = 75, so the result is 1+0+1 = 2 hours and 15 minutes.</li><li>The function is const because it does not change either operand.</li><li>FURPS+, also in Lab 08, is not written into the portal yet.</li></ul>`,wu:`<ul><li>Time(1,40) + Time(0,35): minutes 40+35 = 75, is liye result 1+0+1 = 2 ghante aur 15 minute banta hai.</li><li>Function const hai kyun ke woh kisi operand ko change nahi karta.</li><li>FURPS+ bhi Lab 08 mein hai, magar portal mein abhi likha nahi gaya.</li></ul>`},
+mem:{u:`<p><b>Static memory allocation</b> mein size program chalne se pehle tay hota hai (<code>int x = 10;</code>, <code>int marks[5];</code>). <b>Dynamic memory allocation</b> mein program chalte waqt <code>new</code> se memory mangi jati hai, jo pointer return karta hai, aur <code>delete</code> (arrays ke liye <code>delete[]</code>) se wapas ki jati hai. Delete bhool jaye to <b>memory leak</b> hota hai.</p><div class='box'><b>Class template</b> aik blueprint hai jo alag alag types ke saath kaam karta hai: <code>template &lt;class T&gt; class Box</code>, phir <code>Box&lt;int&gt;</code> aur <code>Box&lt;float&gt;</code>.</div>`,w:`<ul><li><code>new int(25)</code> creates one int on the heap; <code>new int[n]</code> creates an array whose size is known only at run time.</li><li>Match each new with delete and each new[] with delete[].</li><li>Common mistake: forgetting delete (leak) or using delete instead of delete[] for an array.</li></ul>`,wu:`<ul><li><code>new int(25)</code> heap par aik int banata hai; <code>new int[n]</code> aisa array banata hai jis ka size sirf run time par maloom hota hai.</li><li>Har new ke saath delete aur har new[] ke saath delete[] likhein.</li><li>Aam ghalti: delete bhool jana (leak) ya array ke liye delete[] ki jagah delete likhna.</li></ul>`},
+exc:{u:`<p><b>Exception</b> run time par honay wali ghair-mamooli surat-e-haal hai. Khatarnak statements <code>try</code> block mein rakhte hain, masle ka ishara <code>throw</code> se karte hain, aur usay matching <code>catch</code> block mein handle karte hain. Catch thrown value ki type dekh kar chuna jata hai.</p><div class='box'>Jaise hi kuch throw hota hai, try block ka baqi hissa skip ho jata hai aur control matching catch par chala jata hai.</div>`,w:`<ul><li>divide(10,2) returns 5 normally, so 5 is printed.</li><li>divide(5,0) throws an int; the line after it never runs, and catch(int e) prints the message.</li><li>Common mistake: throwing one type and catching another, so no catch matches.</li></ul>`,wu:`<ul><li>divide(10,2) normal tareeqe se 5 return karta hai, is liye 5 print hota hai.</li><li>divide(5,0) aik int throw karta hai; us ke baad wali line kabhi nahi chalti, aur catch(int e) message print karta hai.</li><li>Aam ghalti: aik type throw karna aur doosri type catch karna, phir koi catch match nahi karta.</li></ul>`,su:[`divide(10,2) normal return karta hai`,`divide(5,0) int throw karta hai; try ka baqi hissa skip hota hai aur catch(int) chalta hai`]},
+stl:{u:`<p><b>STL</b> (Standard Template Library) dobara istemal hone wale generic parts deti hai: <b>containers</b> data rakhte hain (vector, list, map), <b>algorithms</b> us par kaam karte hain (sort, find), aur <b>iterators</b> us mein chalne ka tareeqa dete hain. <b>Vector</b> <code>push_back</code> se barhta hai. <b>Map</b> mein unique, sorted keys aur un ki values hoti hain: value badal sakti hai magar stored key nahi.</p><div class='box'>List ke slides bhi course mein hain; yeh lesson sirf vector aur map cover karta hai.</div>`,w:`<ul><li>After the two push_back calls the vector is [Ali, Sara]; pop_back removes the last one.</li><li>Assigning <code>marks["Hamza"]=47</code> updates the value because the key already exists. Iterating prints keys in sorted order.</li><li>Common mistake: expecting a map to hold two entries with the same key.</li></ul>`,wu:`<ul><li>Do push_back ke baad vector [Ali, Sara] hota hai; pop_back aakhri element hata deta hai.</li><li><code>marks["Hamza"]=47</code> value update karta hai kyun ke key pehle se mojood hai. Iterate karne par keys sorted tarteeb mein print hoti hain.</li><li>Aam ghalti: yeh samajhna ke map mein aik hi key ke do entries ho sakte hain.</li></ul>`}
+});
+R.learn=function(){var h='<h1>Learn</h1><p class="mute">Each lesson goes Understand, then Implement, then Visualize. Eleven lessons are ready, each in English and Roman Urdu. The last topic has no course material yet.</p>';
+T.forEach(function(t){var ok=L[t[0]];h+='<div class="card"><div class="row"><b>'+t[1]+'</b><span class="tag">'+t[2]+'</span></div>'+(ok?'<button class="b" style="margin-top:8px" onclick="lesson(\''+t[0]+'\')">Open lesson</button>':'<span class="mute">Your zip has no slides or lab for these topics, so I will not invent a lesson. Send the slides and I will add it.</span>')+'</div>'});$("#app").innerHTML=h};
+function lesson(id,tab){tab=tab||0;var l=L[id],t=T.filter(function(x){return x[0]==id})[0];
+var h='<button class="g" onclick="go(\'learn\')">Back</button><h1>'+t[1]+'</h1><div class="tabs">'+["Understand","Implement","Visualize"].map(function(n,i){return '<button class="'+(i==tab?"b":"g")+'" onclick="lesson(\''+id+'\','+i+')">'+n+'</button>'}).join("")+'</div>';
+if(tab==0)h+='<div class="card"><div class="en">'+l.u+'</div><div class="ur">'+LX[id].u+'</div></div>';
+if(tab==1)h+='<div class="card"><pre>'+esc(l.code)+'</pre><p class="mute">Source: your lab manual examples, shortened. Type it out yourself in your IDE and compare the output.</p></div><div class="card"><h3>Walkthrough and common mistakes</h3><div class="en">'+LX[id].w+'</div><div class="ur">'+LX[id].wu+'</div></div>';
+if(tab==2){h+='<div class="card" id="viz"></div>';$("#app").innerHTML=h;viz(id);return}
+$("#app").innerHTML=h}
+function viz(id){var el=$("#viz");
+if(id=="virt"){el.innerHTML='<p class="mute">Pick an object and a call. The portal shows how the call is resolved (from Lab 07B section 3).</p><div class="row"><button class="g" onclick="vt(\'Dog\')">Dog object</button><button class="g" onclick="vt(\'Cat\')">Cat object</button></div><div id="vo"></div>';return}
+if(!L[id].steps){el.innerHTML='<div class="en">No step-through for this topic yet. Use the code in the Implement tab and trace it by hand: write the output you expect, then run it in your IDE.</div><div class="ur">Is topic ka step-through abhi nahi bana. Implement tab ka code lein, pehle khud output likhein, phir apne IDE mein run karke compare karein.</div>';return}var st=L[id].steps;LS[id]=0;el.innerHTML='<pre>'+esc(L[id].code)+'</pre><div class="log" id="lg"></div><div class="row"><button class="b" onclick="stp(\''+id+'\')">Next step</button><button class="g" onclick="LS[\''+id+'\']=0;stp(\''+id+'\',1)">Restart</button></div><p class="mute">Predict the next line before you press Next.</p>';stp(id,1)}
+function stp(id,reset){var st=L[id].steps,i=LS[id];if(reset){i=0;LS[id]=0}else if(i<st.length){i++;LS[id]=i}
+$("#lg").innerHTML=st.slice(0,i).map(function(s,k){return '<div class="'+(k==i-1?"cur":"")+'">'+esc(s[0])+(k==i-1?' <span class="mute en">← '+esc(s[1])+'</span><span class="mute ur">← '+(LX[id].su?LX[id].su[k]:esc(s[1]))+'</span>':'')+'</div>'}).join("")||'<div class="mute">Press Next step.</div>';if(i==st.length&&!reset&&!(S.vz=S.vz||{})[id]){S.vz[id]=1;xp(2)}}
+var VT={Dog:{sound:["Dog::sound","Dog: Woof"],eat:["Animal::eat","Animal: eats food"]},Cat:{sound:["Cat::sound","Cat: Meow"],eat:["Cat::eat","Cat: eats fish"]}};
+function vt(o){var h='<h3>A '+o+' object, held by Animal* p</h3><pre>vptr ──▶ '+o+' v-table\n  sound() → '+VT[o].sound[0]+'\n  eat()   → '+VT[o].eat[0]+'\n(sleep() is not virtual: in no v-table)</pre><div class="row">';
+["sound","eat","sleep"].forEach(function(f){h+='<button class="g" onclick="vcall(\''+o+'\',\''+f+'\')">p-&gt;'+f+'()</button>'});$("#vo").innerHTML=h+'</div><div class="box" id="vr">Choose a call.</div>'}
+function vcall(o,f){var r,ru=f=="sleep"?'<b>Early binding.</b> sleep() virtual nahi hai, is liye compiler pointer ki type (Animal*) dekh kar compile time par hi Animal::sleep() chun leta hai. v-table lookup nahi hota. Output: "Animal: sleeps".':'<b>Late binding.</b> 1) object ka vptr parho 2) usay '+o+' v-table tak follow karo 3) '+f+'() ki entry '+VT[o][f][0]+' hai 4) output: "'+VT[o][f][1]+'".';if(f=="sleep")r='<b>Early binding.</b> sleep() is not virtual, so the compiler already chose Animal::sleep() from the pointer type Animal*. No v-table lookup. Prints "Animal: sleeps".';else r='<b>Late binding.</b> 1) read the object\'s vptr 2) follow it to the '+o+' v-table 3) entry for '+f+'() is '+VT[o][f][0]+' 4) prints "'+VT[o][f][1]+'".';$("#vr").innerHTML='<div class="en">'+r+'</div><div class="ur">'+ru+'</div>'}
+var LAB=[
+["Lab 07A","Task 1 (Easy): Association, Library Member and Book","Member holds a Book* (nullptr at start). borrowBook refuses a second book, returnBook resets to nullptr, showStatus prints. In a block, a second member borrows book 1; after the block, book 1 must still exist.",["Which two things does Member store, and who creates the Book?","if (borrowedBook == nullptr) decides between borrowing and refusing.","The Member destructor must NOT delete the book. Why? Write it in a comment."]],
+["Lab 07A","Task 2 (Medium): Aggregation, Music Playlists","Playlist keeps Song* songs[10] and count. Songs are made normally in main; playlists with new. One song in both playlists. Deleting a playlist must not destroy songs; songs die at the end of main in reverse order.",["Where is each Song created, and what does Playlist store?","addSong: check count < 10, then songs[count++] = s.","If a Song says destroyed before the Gym playlist is deleted, your destructor is deleting things it does not own."]],
+["Lab 07A","Task 3 (Medium): Composition, Building a Computer","CPU, RAM, Storage are real members of Computer, built in its member initializer list. Print order: parts, then Computer; destruction exactly reversed. No delete anywhere.",["Which keyword-free syntax makes C++ build the parts for you?","Computer(...) : cpu(cpuModel, ghz), ram(ramGB), storage(diskGB, diskType) { ... }","Destruction prints Computer, then Storage, RAM, CPU: reverse of declaration order."]],
+["Lab 07A","Task 4 (Challenge): School System with all three","School owns Classroom rooms[3] (composition); Classroom holds Student* (aggregation); Teacher.teach(Classroom&) (association). Delete the school: classrooms removed Room-C first, students and teachers survive.",["Classroom rooms[3] needs a constructor with no parameters. What does that force you to add?","Give Classroom a default constructor plus setName().","School constructor names the rooms with setName; admitStudent must check roomNo is 0, 1 or 2."]],
+["Lab 07B","Task 1 (Easy): Virtual Functions, Ride-Booking","Ride has virtual type() and fare(km); Bike, Rickshaw, Car override both (30+15km, 50+22km, 100+35km). Ride* rides[3]; one loop calls showFare(10); find the cheapest; then remove virtual and explain the change.",["What must change in Ride so showFare reaches the derived versions?","showFare is not virtual but calls virtual type() and fare().","Cheapest: keep an index and compare rides[i]->fare(10)."]],
+["Lab 07B","Task 2 (Medium): Abstract Class and Virtual Destructor, Shapes","Shape has pure virtual area, perimeter, name, a normal show(), and a virtual destructor. Circle, Rectangle, Triangle (Heron). Create with new, loop show(), find largest area, delete all, observe destructor order.",["Which functions get = 0?","Heron: s=(a+b+c)/2, area=sqrt(s(s-a)(s-b)(s-c)); include <cmath>.","Expected destructor output per shape: derived name destroyed, then Shape destroyed."]],
+["Lab 07B","Task 3 (Medium): V-Table Investigation","Print sizeof for Plain, OneVirtual, FiveVirtual, Child; build Gadget/Phone/SmartWatch and call all three functions through Gadget*; answer five v-table questions in comments.",["What hidden member does a class with a virtual function gain?","One vptr per object, however many virtual functions. Sizes are implementation-dependent (the manual shows a 64-bit system).","showBrand() is non-virtual so it appears in no v-table."]],
+["Lab 07B","Task 4 (Challenge): Diamond Problem, SmartPhone","Phone and Camera both derive from Device. Show the double Device constructor, fix with virtual public Device, make SmartPhone call Device(b), add virtual describe() and virtual destructor, explain why SmartPhone must override describe().",["How many Device constructors run with normal inheritance?","Who must call Device(b) after you add virtual inheritance?","Two overriders of describe() with no final overrider in SmartPhone is ambiguous."]]];
+var LABOTHER="Labs 01-06, 08, 09 and 11 are in your exam scope, but I have not written their tasks into the portal yet. Send me the next one you want and I will add it the same way.";
+R.lab=function(){var h='<h1>Lab practice</h1><p class="mute">There is no real C++ compiler here. Write your solution in your own IDE, run it, and compare with the sample output in your manual. Then tick the checks yourself. Hints are progressive: try before opening.</p>';
+LAB.forEach(function(x,i){var d=S.lab[i];h+='<div class="card"><div class="row"><b>'+x[1]+'</b><span class="tag">'+x[0]+'</span>'+(d?'<span class="tag" style="color:var(--acc)">done</span>':'')+'</div><div class="en">'+x[2]+'</div><div class="ur">'+LABU[i]+'</div><div id="h'+i+'"></div><div class="row"><button class="g" onclick="hint('+i+')">Show next hint</button><button class="b" onclick="done('+i+')">'+(d?'Done ✓':'I solved it and my output matches')+'</button></div></div>'});
+h+='<div class="box warn">'+LABOTHER+'</div>';$("#app").innerHTML=h;LAB.forEach(function(x,i){showH(i)})};
+var HN={};function hint(i){HN[i]=Math.min((HN[i]||0)+1,3);showH(i)}
+function showH(i){var n=HN[i]||0;$("#h"+i).innerHTML=n?LAB[i][3].slice(0,n).map(function(t,k){return '<div class="box"><b>Hint '+(k+1)+'.</b> '+t+'</div>'}).join(""):""}
+function done(i){if(S.lab[i])return;S.lab[i]=1;xp(HN[i]?15:25);R.lab()}
+var cur=null;
+R.quiz=function(){var h='<h1>Practice</h1><div class="row">';T.forEach(function(t){if(Q.some(function(q){return q[0]==t[0]}))h+='<button class="g" onclick="startQ(\''+t[0]+'\')">'+t[1]+'</button>'});h+='<button class="b" onclick="startQ()">Mixed</button></div><div id="qa"></div>';$("#app").innerHTML=h};
+function startQ(tp){var pool=Q.map(function(q,i){return i}).filter(function(i){return !tp||Q[i][0]==tp});cur={pool:pool,k:0,sc:0};qshow()}
+function qshow(f){var i=cur.pool[cur.k];qrender(i,"qa",function(ok){if(ok)cur.sc++},"quizNext()")}
+function qrender(i,el,cb,nextJs){var q=Q[i],h='<div class="card"><span class="tag">'+q[0]+'</span><h3>'+esc(q[1])+'</h3>'+q[3].map(function(o,j){return '<button class="opt" onclick="ans('+i+','+j+',\''+el+'\',\''+nextJs+'\',this)">'+esc(o)+'</button>'}).join("")+'<div id="fb"></div></div>';$("#"+el).innerHTML=h;window._cb=cb}
+function ans(i,j,el,nextJs,b){var q=Q[i],ok=j==q[4];var bs=document.querySelectorAll("#"+el+" .opt");for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(k==q[4])bs[k].classList.add("ok")}if(!ok)b.classList.add("no");
+rec(q[0],ok);if(ok){if(!(S.got=S.got||{})[i]){S.got[i]=1;xp(5)}var p=S.wrong.indexOf(i);if(p>-1)S.wrong.splice(p,1)}else if(S.wrong.indexOf(i)<0)S.wrong.push(i);save();window._cb&&window._cb(ok);
+$("#fb").innerHTML=fbx(ok,q,i)+'<button class="b" onclick="'+nextJs+'">Continue</button>'}
+function quizNext(){cur.k++;if(cur.k>=cur.pool.length){$("#qa").innerHTML='<div class="card"><h3>Done: '+cur.sc+' of '+cur.pool.length+' correct</h3><button class="b" onclick="go(\'quiz\')">Back</button></div>'}else qshow()}
+var ex=null,tm=null;
+R.exam=function(){clearInterval(tm);$("#app").innerHTML='<h1>Mock theory exam</h1><div class="card"><p>10 random questions from your course topics, 15 minutes. These are practice questions, not predictions of your real exam. Currently the bank has '+Q.length+' questions on '+new Set(Q.map(function(q){return q[0]})).size+' topics, so it does not yet cover the whole syllabus.</p><button class="b" onclick="startE()">Start</button></div>'};
+function startE(){var idx=Q.map(function(q,i){return i}).sort(function(){return Math.random()-.5}).slice(0,10);ex={q:idx,k:0,a:[],t:900};$("#app").innerHTML='<div class="row"><b id="tm"></b><span class="mute">Answers are marked at the end.</span></div><div id="eq"></div>';tick();tm=setInterval(tick,1000);eshow()}
+function tick(){if(!ex)return;ex.t--;var m=$("#tm");if(m)m.textContent=Math.floor(ex.t/60)+":"+("0"+ex.t%60).slice(-2);if(ex.t<=0)efin()}
+function eshow(){var i=ex.q[ex.k],q=Q[i];$("#eq").innerHTML='<div class="card"><span class="mute">Question '+(ex.k+1)+' of '+ex.q.length+'</span><h3>'+esc(q[1])+'</h3>'+q[3].map(function(o,j){return '<button class="opt" onclick="epick('+j+')">'+esc(o)+'</button>'}).join("")+'</div>'}
+function epick(j){ex.a.push(j);ex.k++;if(ex.k>=ex.q.length)efin();else eshow()}
+function efin(){clearInterval(tm);var sc=0,by={},h='';ex.q.forEach(function(i,k){var q=Q[i],a=ex.a[k],ok=a==q[4];if(ok)sc++;rec(q[0],ok);if(!ok&&S.wrong.indexOf(i)<0)S.wrong.push(i);if(!ok)by[q[0]]=(by[q[0]]||0)+1;h+='<div class="card"><b>'+(ok?"✓":"✗")+' '+esc(q[1])+'</b><div class="mute">'+(a==null?"Unanswered":"You: "+esc(q[3][a]))+(ok?"":" · Correct: "+esc(q[3][q[4]]))+'</div><div class="en">'+esc(q[5])+'</div><div class="ur">'+UQ[i]+'</div></div>'});
+xp(sc*2);var weak=Object.keys(by).map(function(k){return T.filter(function(t){return t[0]==k})[0][1]}).join("; ");$("#app").innerHTML='<h1>Score: '+sc+' / '+ex.q.length+'</h1>'+(weak?'<div class="box warn"><b>Weak topics:</b> '+esc(weak)+'</div>':'')+h;ex=null;save()}
+R.rev=function(){var h='<h1>Mistakes</h1>';if(!S.wrong.length)h+='<div class="card">No open mistakes. Answer questions in Practice or the mock exam and anything you miss shows up here until you get it right.</div>';
+else h+='<p class="mute">'+S.wrong.length+' to retry. A correct answer removes it.</p><div id="rv"></div><button class="b" onclick="rv()">Retry next</button>';$("#app").innerHTML=h};
+function rv(){if(!S.wrong.length){R.rev();return}qrender(S.wrong[0],"rv",null,"R.rev();rv()")}
+Q.push(
+[`cls`,`Where must a static data member such as roi be defined?`,``,[`Inside the class only`,`Outside the class, e.g. float Account::roi = 3.5f;`,`In the constructor`,`Nowhere, declaring it is enough`],1,`The line inside the class is only a declaration. The definition goes outside, otherwise you get a linker error.`],
+[`ctor`,`Book has only the constructor Book(string x). What happens with Book a; ?`,``,[`It compiles and t is empty`,`Compile error: no default constructor`,`Runtime error`,`The copy constructor is called`],1,`Writing any constructor removes the implicit default constructor, so Book a; has nothing to call.`],
+[`inh`,`SportsCar : public Car. Which constructor runs first when a SportsCar is created?`,``,[`SportsCar`,`Car`,`Both at once`,`Neither`],1,`The base part is constructed before the derived part. Destruction is the reverse.`],
+[`poly`,`Which one is function overloading?`,``,[`Same signature in a derived class, base function virtual`,`Same name, different parameter lists, resolved at compile time`,`Different names, same parameters`,`Two classes with the same name`],1,`Overloading means the same name with a different parameter list. The compiler chooses, so it is early binding.`],
+[`op`,`With Time operator+(const Time& o) const, t1 + t2 is the same as...`,``,[`t2.operator+(t1)`,`t1.operator+(t2)`,`operator+(t1)`,`t1 += t2`],1,`The left operand is the object the member function is called on and the right operand is the argument.`],
+[`mem`,`int* v = new int[n]; How must it be released?`,``,[`delete v;`,`delete[] v;`,`It is released automatically`,`return 0; frees it`],1,`Memory from new[] must be released with delete[]. Plain delete is wrong for arrays.`],
+[`exc`,`divide(5,0) throws an int inside a try block that has catch(int e). What happens to the next statement in the try block?`,``,[`It runs`,`It is skipped`,`It runs twice`,`Compile error`],1,`A throw jumps to the matching catch, so the rest of the try block is skipped.`],
+[`stl`,`In a map<string,int>, marks["Hamza"]=23; then marks["Hamza"]=47; What is stored?`,``,[`Two entries`,`One entry, value 47`,`One entry, value 23`,`Compile error`],1,`Keys are unique, so assigning to an existing key updates its value.`]);
+UQ.push(`Class ke andar sirf declaration hoti hai. Definition class ke bahar likhni parti hai, warna linker error aata hai.`,`Koi bhi constructor likhne se implicit default constructor khatam ho jata hai, is liye Book a; ke liye kuch call nahi hota.`,`Base wala hissa derived se pehle bantaa hai. Destruction ulti tarteeb mein hota hai.`,`Overloading mein naam wohi aur parameter list alag hoti hai. Compiler chunta hai, is liye yeh early binding hai.`,`Left operand wohi object hai jis par member function call hota hai, aur right operand argument hota hai.`,`new[] se li hui memory delete[] se wapas karte hain. Array ke liye aam delete ghalat hai.`,`Throw hote hi control matching catch par chala jata hai, is liye try block ka baqi hissa skip ho jata hai.`,`Keys unique hoti hain, is liye pehle se mojood key par assign karne se sirf value update hoti hai.`);
+var LABU=[`Member ke paas Book* hota hai (shuru mein nullptr). borrowBook doosri kitab se inkar karta hai, returnBook pointer wapas nullptr kar deta hai, showStatus status print karta hai. Aik block mein doosra member kitab 1 leta hai; block ke baad kitab 1 phir bhi maujood honi chahiye.`,`Playlist ke paas Song* songs[10] aur count hota hai. Songs main mein normal tareeqe se bante hain, playlists new se. Aik song dono playlists mein ho. Playlist delete karne se songs destroy nahi hone chahiye; songs main ke aakhir mein ulti tarteeb mein khatam hon.`,`CPU, RAM, Storage Computer ke asal members hain jo member initializer list mein bante hain. Pehle parts, phir Computer banta hai; destruction bilkul ulti tarteeb mein. Kahin delete nahi.`,`School ke paas Classroom rooms[3] hain (composition); Classroom Student* rakhti hai (aggregation); Teacher.teach(Classroom&) (association). School delete karne par classrooms Room-C se shuru ho kar khatam hon; students aur teachers zinda rahein.`,`Ride mein virtual type() aur fare(km) hain; Bike, Rickshaw, Car dono ko override karte hain (30+15km, 50+22km, 100+35km). Ride* rides[3]; aik loop se showFare(10); sab se sasti ride dhoondein; phir virtual hata kar farq likhein.`,`Shape mein pure virtual area, perimeter, name, aam show() aur virtual destructor hai. Circle, Rectangle, Triangle (Heron). new se banayein, show() loop mein chalayein, sab se bara area dhoondein, sab delete karein aur destructor order dekhein.`,`Plain, OneVirtual, FiveVirtual, Child ke sizeof print karein; Gadget/Phone/SmartWatch banayein aur Gadget* se teenon functions call karein; paanch v-table sawalon ke jawab comments mein likhein.`,`Phone aur Camera dono Device se inherit karte hain. Device constructor ka do baar chalna dikhayein, virtual public Device se theek karein, SmartPhone se Device(b) call karwayein, virtual describe() aur virtual destructor lagayein, aur likhein ke SmartPhone ko describe() override kyun karna parta hai.`];
+load();nav();applyLang();R.dash();
+</script><script>/* Playground module: editor, templates, saved code, error explainer, quick checks. No compiler runs here. */
+(function(){
+var TPL=[
+{n:"Composition: constructor and destructor order",c:`#include <iostream>
+using namespace std;
+class Heart{public: Heart(){cout<<"Heart created"<<endl;} ~Heart(){cout<<"Heart destroyed"<<endl;}};
+class Brain{public: Brain(){cout<<"Brain created"<<endl;} ~Brain(){cout<<"Brain destroyed"<<endl;}};
+class Human{
+  Heart heart; Brain brain;   // composition
+public:
+  Human(){cout<<"Human created"<<endl;}
+  ~Human(){cout<<"Human destroyed"<<endl;}
+};
+int main(){ { Human zara; } cout<<"End of main"<<endl; return 0; }
+`,o:"Heart created\nBrain created\nHuman created\nHuman destroyed\nBrain destroyed\nHeart destroyed\nEnd of main"},
+{n:"Virtual function and virtual destructor",c:`#include <iostream>
+using namespace std;
+class Animal{public:
+  virtual void sound(){cout<<"Animal: some sound"<<endl;}
+  void sleep(){cout<<"Animal: sleeps"<<endl;}      // not virtual
+  virtual ~Animal(){cout<<"Animal destroyed"<<endl;}
+};
+class Dog:public Animal{public:
+  void sound() override {cout<<"Dog: Woof"<<endl;}
+  ~Dog(){cout<<"Dog destroyed"<<endl;}
+};
+int main(){ Animal* p=new Dog(); p->sound(); p->sleep(); delete p; return 0; }
+`,o:"Dog: Woof\nAnimal: sleeps\nDog destroyed\nAnimal destroyed"},
+{n:"Diamond problem fixed with virtual inheritance",c:`#include <iostream>
+#include <string>
+using namespace std;
+class Person{public: string name; Person(string n){name=n; cout<<"Person constructor: "<<name<<endl;}};
+class Student:virtual public Person{public: Student(string n):Person(n){cout<<"Student constructor"<<endl;}};
+class Employee:virtual public Person{public: Employee(string n):Person(n){cout<<"Employee constructor"<<endl;}};
+class TA:public Student,public Employee{public:
+  TA(string n):Person(n),Student(n),Employee(n){cout<<"TA constructor"<<endl;}
+};
+int main(){ TA ta("Rehan"); cout<<ta.name<<endl; return 0; }
+`,o:"Person constructor: Rehan\nStudent constructor\nEmployee constructor\nTA constructor\nRehan"},
+{n:"Input and output with cin and a class",c:`#include <iostream>
+#include <string>
+using namespace std;
+class Student{ string name; int marks;
+public:
+  Student(string n,int m){name=n; marks=m;}
+  void show(){cout<<name<<" scored "<<marks<<endl;}
+};
+int main(){ string n; int m;
+  cout<<"Name: "; cin>>n; cout<<"Marks: "; cin>>m;
+  Student s(n,m); s.show(); return 0; }
+`,o:"Name: Marks: Ayesha scored 88",i:"Ayesha 88"}];
+var ER=[
+[/cout|cin|endl|std/ ,/was not declared|not a member of|has not been declared/,"A standard name such as cout, cin or endl is not known. Add #include <iostream> and using namespace std; (or write std::cout).","cout, cin ya endl jaisa standard naam compiler ko nahi mila. #include <iostream> aur using namespace std; likhein (ya std::cout likhein)."],
+[null,/ambiguous/,"Ambiguous: the same member comes from two base classes (the diamond problem). Make the shared base virtual (class B : virtual public A) and let the most-derived class call its constructor, or choose a path such as ta.Student::introduce(). The second only hides the error.","Ambiguous ka matlab hai ke same member do base classes se aa raha hai (diamond problem). Shared base ko virtual karein (class B : virtual public A) aur most-derived class us ka constructor call kare, ya ta.Student::introduce() se raasta chunein. Doosra tareeqa sirf error chhupata hai."],
+[null,/expected .;./,"A semicolon is missing. Look at the line before the one in the message: the missing ; is usually at the end of the previous statement or after a class closing brace.","Semicolon missing hai. Message wali line se pehli line dekhein: ; aksar pichle statement ke aakhir mein ya class ki closing brace ke baad bhoolta hai."],
+[null,/abstract (type|class)/,"You tried to create an object of an abstract class (one with a pure virtual function = 0). Create an object of a derived class that overrides it, or use a base pointer to a derived object.","Aap ne abstract class (jis mein pure virtual function = 0 ho) ka object banane ki koshish ki. Aisi derived class ka object banayein jo usay override kare, ya base pointer se derived object use karein."],
+[null,/does not override|marked .override./,"override found no virtual function with exactly that name and signature in the base class. Check spelling, capital letters, parameters and const, and that the base function is virtual.","override ko base class mein bilkul wohi naam aur signature wala virtual function nahi mila. Spelling, capital letters, parameters, const aur base function ka virtual hona check karein."],
+[null,/no matching function for call to/,"No constructor or function accepts these arguments. If the message names a constructor such as Engine::Engine(), the class has no default constructor: pass the arguments in the member initializer list, for example Car(...) : engine(hp).","In arguments ke liye koi constructor ya function nahi mila. Agar message mein Engine::Engine() jaisa constructor hai to class ka default constructor nahi hai: arguments member initializer list mein dein, jaise Car(...) : engine(hp)."],
+[null,/undefined reference/,"Linker error: something is declared but never defined. Typical causes: a static data member not defined outside the class (float Account::roi = 3.5f;), a function without a body, or a missing main().","Linker error: kuch declare hua hai magar define nahi hua. Aam wajuhat: static data member ko class ke bahar define na karna (float Account::roi = 3.5f;), function ki body na hona, ya main() ka na hona."],
+[null,/private within this context|is private/,"You accessed a private member from outside the class. Use a public member function (getter/setter), or make it protected if a derived class needs it.","Aap ne private member class ke bahar se access kiya. Public member function (getter/setter) use karein, ya agar derived class ko chahiye to protected karein."],
+[null,/non-virtual destructor|polymorphic class type/,"Deleting a derived object through a base pointer needs a virtual destructor: virtual ~Base(){}. Otherwise the derived destructor may not run.","Base pointer se derived object delete karne ke liye virtual destructor chahiye: virtual ~Base(){}. Warna derived destructor shayad na chale."],
+[null,/not declared in this scope/,"The name is used before it is declared, or it is misspelt, or it is out of scope. Check spelling and capital letters and where the variable is declared.","Naam declare hone se pehle use hua, ya spelling ghalat hai, ya woh scope se bahar hai. Spelling, capital letters aur variable ki declaration ki jagah check karein."],
+[null,/invalid conversion|cannot convert/,"A value of one type is used where another type is expected (for example a pointer where an object is needed, or the reverse). Check * , & and . versus ->.","Aik type ki value wahan use hui jahan doosri type chahiye (jaise object ki jagah pointer). *, & aur . versus -> check karein."]];
+function $$(s){return document.querySelector(s)}
+function E(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function hl(c){return E(c).replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*")|(^[ \t]*#[^\n]*)|\b(class|struct|public|private|protected|virtual|override|const|static|new|delete|return|if|else|for|while|do|int|double|float|char|bool|void|string|using|namespace|template|try|catch|throw|nullptr|this|switch|case|break|operator)\b|\b(\d+\.?\d*)\b/gm,function(m,c1,s,p,k,n){return '<span class="'+(c1?'hc':s?'hs':p?'hp':k?'hk':'hn')+'">'+m+'</span>'})+"\n"}
+function store(){try{return JSON.parse(localStorage.getItem("oopC"))||{}}catch(e){return {}}}
+function put(k,v){var d=store();d[k]=v;try{localStorage.setItem("oopC",JSON.stringify(d))}catch(e){}}
+var PG={slot:"draft",pending:null};
+function sync(){var t=$$("#src");$$("#hl").innerHTML=hl(t.value);var n=t.value.split("\n").length,g="";for(var i=1;i<=n;i++)g+=i+"\n";$$("#gut").textContent=g;scr()}
+function scr(){var t=$$("#src");$$("#hl").scrollTop=t.scrollTop;$$("#hl").scrollLeft=t.scrollLeft;$$("#gut").scrollTop=t.scrollTop}
+function setCode(c,slot){PG.slot=slot||"draft";$$("#src").value=c;$$("#slot").value=PG.slot==="draft"?"":PG.slot;sync();put("draft",c)}
+function both(en,ur){return '<div class="en">'+en+'</div><div class="ur">'+ur+'</div>'}
+function lint(c){var r=[],cnt=function(re){return (c.match(re)||[]).length};
+if(/\b(cout|cin)\b/.test(c)&&!/#include\s*<iostream>/.test(c))r.push(["Uses cout or cin but has no #include <iostream>.","cout ya cin use hua hai magar #include <iostream> nahi hai."]);
+if(/\b(cout|cin|endl)\b/.test(c)&&!/using\s+namespace\s+std/.test(c)&&!/std::/.test(c))r.push(["cout, cin or endl without using namespace std; or std::.","cout, cin ya endl hai magar using namespace std; ya std:: nahi hai."]);
+if(cnt(/\{/g)!==cnt(/\}/g))r.push(["Curly braces { } are not balanced ("+cnt(/\{/g)+" open, "+cnt(/\}/g)+" close).","Curly braces { } barabar nahi hain ("+cnt(/\{/g)+" open, "+cnt(/\}/g)+" close)."]);
+if(cnt(/\(/g)!==cnt(/\)/g))r.push(["Parentheses ( ) are not balanced.","Parentheses ( ) barabar nahi hain."]);
+if(/\bvirtual\b/.test(c)&&!/virtual\s*~/.test(c))r.push(["A class has virtual functions but no virtual destructor. Add virtual ~Base(){} if objects are deleted through a base pointer.","Class mein virtual functions hain magar virtual destructor nahi. Agar base pointer se delete hota hai to virtual ~Base(){} likhein."]);
+if(/\bvirtual\b/.test(c)&&/:\s*(public|virtual public)\s+\w+/.test(c)&&!/\boverride\b/.test(c))r.push(["Derived classes override virtual functions without the override keyword. Add override so the compiler checks the signature.","Derived classes virtual functions override kar rahi hain magar override keyword nahi. Likhein taake compiler signature check kare."]);
+if(cnt(/\bnew\b/g)>cnt(/\bdelete\b/g))r.push(["There are more new than delete. Check for a memory leak (unless a destructor deletes it).","new delete se zyada hain. Memory leak check karein (agar destructor delete na kar raha ho)."]);
+return r}
+function show(id,list,ok){$(id).innerHTML=list.length?list.map(function(x){return '<div class="card">'+both(E(x[0]),E(x[1]))+'</div>'}).join(""):'<div class="card">'+both(E(ok[0]),E(ok[1]))+'</div>'}
+function cpy(){var t=$$("#src");t.select();var d=function(){$$("#msg").textContent="Copied. Paste it into an online compiler or your IDE."};try{navigator.clipboard.writeText(t.value).then(d,function(){document.execCommand("copy");d()})}catch(e){document.execCommand("copy");d()}}
+function loadSel(){var i=$$("#tpl").value;if(i==="")return;put("before-template",$$("#src").value);var t=TPL[i];setCode(t.c,"draft");PG.starter=t.c;$("#ref").innerHTML='<details open><summary>Reference output of this template (real g++ 13.3 run'+(t.i?', input: '+E(t.i):'')+')</summary><pre>'+E(t.o)+'</pre></details>'}
+function saveIt(){var n=$$("#slot").value.trim();if(!n){$$("#msg").textContent="Type a name first.";return}put(n,$$("#src").value);PG.slot=n;$$("#msg").textContent="Saved as "+n+" on this device.";fillSlots()}
+function fillSlots(){var d=store(),h='<option value="">Saved code...</option>';Object.keys(d).forEach(function(k){h+='<option>'+E(k)+'</option>'});$$("#sv").innerHTML=h}
+function skeleton(t){return "// "+t+"\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main(){\n  \n  return 0;\n}\n"}
+window.openLab=function(i){var k="lab-task-"+i,d=store();PG.pending={c:d[k]||skeleton(LAB[i][0]+" "+LAB[i][1]),slot:k,starter:skeleton(LAB[i][0]+" "+LAB[i][1])};go("pg")};
+views.pg="Playground";
+var RT={5:["Time limit exceeded: the program ran too long. Look for an infinite loop or a loop whose condition never becomes false.","Time limit exceed ho gayi: program bohat der chala. Infinite loop dhoondein ya aisi loop jis ki condition kabhi false nahi hoti."],
+7:["Segmentation fault (SIGSEGV): the program touched memory it must not. Common causes: using a nullptr or a deleted pointer, or an array index out of range.","Segmentation fault (SIGSEGV): program ne aisi memory chhui jo nahi chhoni chahiye. Aam wajuhat: nullptr ya delete ho chuke pointer ka istemal, ya array ka index range se bahar."],
+9:["Arithmetic error (SIGFPE): usually integer division or modulo by zero. Check the divisor before dividing.","Arithmetic error (SIGFPE): aam taur par integer ko zero se divide ya modulo karna. Divide karne se pehle divisor check karein."],
+10:["Program aborted (SIGABRT): often an uncaught exception or a failed memory release such as a double delete.","Program abort ho gaya (SIGABRT): aksar uncaught exception ya memory release ki ghalti, jaise aik cheez ko do baar delete karna."],
+11:["The program ended with a non-zero exit code. If you did not call exit(), main() should return 0.","Program non-zero exit code ke saath khatam hua. Agar exit() nahi likha to main() ko 0 return karna chahiye."]};
+var RUN={busy:false,stop:false};
+TPL.push({"n":"Class, object and static member","c":"#include <iostream>\nusing namespace std;\nclass Account{\nprivate:\n  int balance;\n  static float roi;            // shared by all objects\npublic:\n  void setBalance(int b){ balance=b; }\n  int getBalance(){ return balance; }\n  static void setRoi(float r){ roi=r; }\n  static float getRoi(){ return roi; }\n};\nfloat Account::roi = 3.5f;     // defined outside the class\nint main(){\n  Account a1, a2;\n  a1.setBalance(1000); a2.setBalance(500);\n  Account::setRoi(4.5f);\n  cout<<a1.getBalance()<<\" \"<<a2.getBalance()<<endl;\n  cout<<\"roi = \"<<Account::getRoi()<<endl;\n  return 0;\n}\n","o":"1000 500\nroi = 4.5"},{"n":"Constructors and destructor","c":"#include <iostream>\n#include <string>\nusing namespace std;\nclass Book{ string t;\npublic:\n  Book(){ cout<<\"default\"<<endl; }\n  Book(string x){ t=x; cout<<\"param \"<<t<<endl; }\n  Book(const Book& b){ t=b.t; cout<<\"copy \"<<t<<endl; }\n  ~Book(){ cout<<\"destroy \"<<t<<endl; }\n};\nint main(){ Book a; Book b(\"OOP\"); Book c=b; return 0; }\n","o":"default\nparam OOP\ncopy OOP\ndestroy OOP\ndestroy OOP\ndestroy"},{"n":"Inheritance: base then derived","c":"#include <iostream>\nusing namespace std;\nclass Car{\nprotected: int price;\npublic:\n  Car(){ cout<<\"Car ctor\"<<endl; }\n  ~Car(){ cout<<\"Car dtor\"<<endl; }\n  void setPrice(int p){ price=p; }\n};\nclass SportsCar : public Car{\npublic:\n  SportsCar(){ cout<<\"SportsCar ctor\"<<endl; }\n  ~SportsCar(){ cout<<\"SportsCar dtor\"<<endl; }\n};\nint main(){ SportsCar s; s.setPrice(900); return 0; }\n","o":"Car ctor\nSportsCar ctor\nSportsCar dtor\nCar dtor"});
+
+window.tryTpl=function(i){PG.pending={c:TPL[i].c,slot:"draft",starter:TPL[i].c,tpl:i};go("pg")};
+var LM={rel:0,virt:1,dia:2,cls:4,ctor:5,inh:6};
+var _le=lesson;lesson=function(id,tab){_le(id,tab);if((tab||0)==1&&LM[id]!=null){var c=document.querySelector("#app .card"),b=document.createElement("button");b.className="b";b.textContent="Run a full example in the playground";b.onclick=function(){tryTpl(LM[id])};c.appendChild(b)}};
+function explain(t){var o=[];ER.forEach(function(r){if(r[1].test(t)&&(!r[0]||r[0].test(t)))o.push([r[2],r[3]])});return o}
+function stat(cls,txt){var s=$$("#stat");s.className="stat "+cls;s.textContent=txt}
+function setBusy(b){RUN.busy=b;$$("#run").disabled=b;$$("#stop").hidden=!b;$$("#run").textContent=b?"Running...":"\u25B6 Run"}
+function outBox(t,cls){var p=document.createElement("pre");p.className=cls||"";p.textContent=t;return p}
+function api(url,opt){return fetch(url,opt).then(function(r){return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j}},function(){return {ok:false,status:r.status,j:{message:"Unexpected reply from the server."}}})})}
+function fail(msg){stat("bad",msg);$$("#dg").innerHTML="";$$("#dg").appendChild(outBox(msg,"errtxt"))}
+function render(j){var out=$$("#out"),dg=$$("#dg");out.textContent="";dg.innerHTML="";
+ var info=(j.time!=null?j.time+" s":"")+(j.memory?(j.time!=null?" \u00B7 ":"")+Math.round(j.memory/102.4)/10+" MB":"");
+ var cls=j.kind=="ok"?"good":"bad",label={ok:"Finished",compile_error:"Compilation error",runtime_error:"Runtime error",timeout:"Time limit exceeded",internal:"Compiler service error"}[j.kind]||j.status;
+ stat(cls,label+(info?" \u00B7 "+info:"")+(j.exit_code!=null&&j.kind!="compile_error"?" \u00B7 exit "+j.exit_code:""));
+ out.textContent=j.stdout||(j.kind=="ok"?"(the program printed nothing)":"");
+ var d=[j.compile_output,j.stderr,j.message].filter(Boolean).join("\n");
+ if(d)dg.appendChild(outBox(d,"errtxt"));
+ var ex=explain(d);if(j.kind=="runtime_error"||j.kind=="timeout"){var m=RT[j.statusId]||(j.kind=="timeout"?RT[5]:null);if(m)ex.push(m)}
+ if(j.kind=="compile_error"||j.kind=="runtime_error"||j.kind=="timeout"){var w=document.createElement("div");w.innerHTML=ex.length?ex.map(function(x){return '<div class="card">'+both(E(x[0]),E(x[1]))+'</div>'}).join(""):'<div class="card">'+both("This message is not in my list of known errors, so I will not guess. Read the first error line and its line number, and compare with your lab manual.","Yeh message meri known errors ki list mein nahi hai, is liye main andaza nahi lagaunga. Pehli error line aur uska line number parhein aur lab manual se compare karein.")+'</div>';dg.insertBefore(w,dg.firstChild)}
+ else if(!d)dg.innerHTML='<div class="mute">No errors or warnings.</div>'}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function run(){if(RUN.busy)return;var code=$$("#src").value;if(!code.trim()){stat("bad","There is no code to run.");return}
+ RUN.stop=false;setBusy(true);stat("work","Submitting...");$$("#out").textContent="";$$("#dg").innerHTML="";put("draft",code);
+ try{var s=await api("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source:code,stdin:$$("#sin").value})});
+  if(s.ok&&s.j.state=="done"){render(s.j);return}
+  if(!s.ok||!s.j.token){fail(s.j.message||"Could not start the run ("+s.status+").");return}
+  var t0=Date.now(),wait=1000;
+  while(!RUN.stop){await sleep(wait);wait=Math.min(wait+500,2500);stat("work","Compiling and running... "+Math.round((Date.now()-t0)/1000)+" s");
+   var p=await api("/api/run?token="+encodeURIComponent(s.j.token));
+   if(!p.ok){fail(p.j.message||"Lost contact with the compiler ("+p.status+").");return}
+   if(p.j.state=="done"){render(p.j);return}
+   if(Date.now()-t0>45000){fail("The compiler service took too long. Try again.");return}}
+  stat("bad","Stopped waiting. The job may still finish on the server but its result is ignored.")
+ }catch(e){fail("Network problem: could not reach the compiler. Check your connection and try again.")}
+ finally{setBusy(false);if(window.innerWidth<900&&$("#stat"))$("#stat").scrollIntoView({block:"nearest"})}}
+R.pg=function(){var fs0=+(store().fs||13),h='<div class="ide" id="ide" style="--fs:'+fs0+'px"><div id="cfg" class="box warn" hidden></div>';
+ h+='<div class="tb"><span class="fn">main.cpp <span class="tag">C++</span></span><button class="b" id="run" title="Ctrl+Enter">\u25B6 Run</button><button class="g" id="stop" hidden>Stop waiting</button><span class="sp"></span>';
+ h+='<select id="tpl" aria-label="Starter template"><option value="">Starter code...</option>'+TPL.map(function(t,i){return '<option value="'+i+'">'+t.n+'</option>'}).join("")+'</select><select id="sv" aria-label="Saved code"></select>';
+ h+='<input id="slot" placeholder="Save as..." aria-label="Save name"><button class="g" id="bs" title="Ctrl+S">Save</button><button class="g" id="bc">Copy</button><button class="g" id="br">Reset</button><button class="g" id="fm" aria-label="Smaller font">A-</button><button class="g" id="fp" aria-label="Larger font">A+</button><button class="g" id="bq">Quick check</button><button class="g" id="ff" aria-label="Fullscreen">\u26F6</button></div>';
+ h+='<div class="pgw" id="edw" style="height:'+Math.max(240,Math.min(340,window.innerHeight-470))+'px"><pre id="gut" aria-hidden="true"></pre><div class="cw"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C++ code editor"></textarea></div></div><div class="hnd" id="hnd" title="Drag to resize the editor"></div>';
+ h+='<div class="stat" id="stat" role="status">Ready. Press Ctrl+Enter or Run.</div><div class="panes"><div><label for="sin">Input (stdin for cin)</label><textarea id="sin" spellcheck="false" placeholder="Type the input your program reads, one value per line or separated by spaces"></textarea></div><div><label>Output <button class="g sm" id="co">Clear</button></label><pre id="out" class="term"></pre></div><div><label>Diagnostics</label><div id="dg"><div class="mute">Compiler messages appear here.</div></div></div></div>';
+ h+='<div id="msg" class="mute" role="status"></div><div id="ref"></div><div id="qc"></div></div>';
+ h+='<details style="margin-top:12px"><summary>Explain an error from another compiler</summary><textarea id="er" aria-label="Compiler error text" placeholder="Paste an error message"></textarea><div class="pgb"><button class="b" id="be">Explain</button></div><div id="ex"></div></details>';
+ $("#app").innerHTML=h;var t=$$("#src");
+ t.addEventListener("input",function(){sync();put("draft",t.value)});t.addEventListener("scroll",scr);
+ t.addEventListener("keydown",function(e){var s=t.selectionStart,v=t.value;if(e.key==="Tab"){e.preventDefault();t.setRangeText("  ",s,t.selectionEnd,"end");sync()}else if(e.key==="Enter"&&!(e.ctrlKey||e.metaKey)){e.preventDefault();var ls=v.lastIndexOf("\n",s-1)+1,ind=(v.slice(ls,s).match(/^[ \t]*/)||[""])[0],ex=/\{\s*$/.test(v.slice(ls,s))?"  ":"";t.setRangeText("\n"+ind+ex,s,t.selectionEnd,"end");sync()}});
+ $$("#ide").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();saveIt()}else if(e.key==="Escape")$$("#ide").classList.remove("fs")});
+ $$("#run").onclick=run;$$("#stop").onclick=function(){RUN.stop=true};$$("#co").onclick=function(){$$("#out").textContent="";$$("#dg").innerHTML='<div class="mute">Compiler messages appear here.</div>';stat("","Output cleared.")};
+ $$("#tpl").onchange=loadSel;$$("#bs").onclick=saveIt;$$("#bc").onclick=cpy;
+ $$("#br").onclick=function(){if(window.confirm("Replace your code with the starter code? Your current code is kept in the saved list as before-reset.")){put("before-reset",t.value);setCode(PG.starter||TPL[0].c,PG.slot);fillSlots()}};
+ function fz(d){var n=Math.max(11,Math.min(24,(+(store().fs||13))+d));put("fs",n);$$("#ide").style.setProperty("--fs",n+"px")}
+ $$("#fm").onclick=function(){fz(-1)};$$("#fp").onclick=function(){fz(1)};$$("#ff").onclick=function(){$$("#ide").classList.toggle("fs");scr()};
+ $$("#sv").onchange=function(){var k=$$("#sv").value,d=store();if(k&&d[k]!==undefined)setCode(d[k],k)};
+ $$("#sin").value=store().stdin||"";$$("#sin").addEventListener("input",function(){put("stdin",$$("#sin").value)});
+ $$("#bq").onclick=function(){show("#qc",lint(t.value),["No problems found by these simple text checks. This is not a compiler.","In simple text checks mein koi masla nahi mila. Yeh compiler nahi hai."])};
+ $$("#be").onclick=function(){var e=$$("#er").value,o=explain(e);show("#ex",o,e.trim()?["This message is not in my list of known errors.","Yeh message meri known errors ki list mein nahi hai."]:["Paste an error message first.","Pehle error message paste karein."])};
+ var hn=$$("#hnd");hn.onpointerdown=function(e){e.preventDefault();var y0=e.clientY,h0=$$("#edw").offsetHeight;hn.setPointerCapture(e.pointerId);hn.onpointermove=function(m){$$("#edw").style.height=Math.max(160,Math.min(720,h0+m.clientY-y0))+"px"};hn.onpointerup=function(){hn.onpointermove=null}};
+ fillSlots();var d=store(),p=PG.pending;PG.pending=null;
+ if(p){put("before-switch",d.draft||"");setCode(p.c,p.slot);PG.starter=p.starter||p.c;if(p.tpl!=null){var tp=TPL[p.tpl];$$("#ref").innerHTML='<details open><summary>Reference output of this example (real g++ 13.3 run)</summary><pre>'+E(tp.o)+'</pre></details>'}}else{setCode(d.draft||TPL[0].c,"draft");PG.starter=PG.starter||TPL[0].c}
+ fetch("/api/run?health=1").then(function(r){return r.json()}).then(function(j){if(!j.configured){var c=$$("#cfg");c.hidden=false;c.textContent="The compiler backend is not configured on this site yet (the owner must set JUDGE0_URL and JUDGE0_HEADERS in Vercel). You can still write, save and check code."}}).catch(function(){var c=$$("#cfg");if(c){c.hidden=false;c.textContent="The compiler backend (/api/run) is not reachable from this page. It only works when the site is deployed on Vercel with the api folder. Writing, saving and checking still work."}});
+};
+var _L=R.lab;R.lab=function(){_L();document.querySelectorAll("#app .card").forEach(function(cd,i){var b=document.createElement("button");b.className="g";b.textContent="Open in playground";b.onclick=function(){openLab(i)};var r=cd.querySelectorAll(".row");r[r.length-1].appendChild(b)})};
+nav();
+})();
+</script></body></html>
